@@ -2,12 +2,12 @@ import pygame
 import random
 import socket
 
-# configurar socket UDP receptor (no bloqueante)
+# configurar socket UDP receptor (no bloqueante) ya se ha bloquedado varias veces
 UDP_IP = "127.0.0.1"
 UDP_PORT = 5005
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 sock.bind((UDP_IP, UDP_PORT))
-sock.setblocking(False)  # muy importante para no bloquear el loop principal
+sock.setblocking(False)  
 
 from Assets import *
 pygame.mixer.init()
@@ -53,8 +53,8 @@ def spawn_pipe():
     gap_y = random.randint(min_gap_y, max_gap_y)
     pipe_x = width + 10  # empieza un poco fuera de la pantalla
     pipes.append({'x': pipe_x, 'gap_y': gap_y})
-
-# función para dibujar pipes usando sprites
+# version 1.4 :/ hp
+# función para dibujar pipes usando sprites :)
 def draw_pipes(surface):
     for p in pipes:
         x = int(p['x'])
@@ -68,7 +68,7 @@ def draw_pipes(surface):
         surface.blit(top_img, top_rect.topleft)
         surface.blit(bottom_img, bottom_rect.topleft)
 
-# función para actualizar (mover) pipes y limpiar off-screen
+# función para actualizar (mover) pipes y limpiar off-screen porque si no se acumulan y consumen memoria y vuelva a dar error la prba
 def update_pipes():
     for p in pipes:
         p['x'] -= PIPE_SPEED
@@ -94,7 +94,7 @@ def check_collisions_rect():
             die.play()
             return True
     # colisión con suelo o techo
-
+    #esta monda falla si el suelo no es recto
 while not Game_over:
     label_Y += speed_label_Y 
     
@@ -172,3 +172,4 @@ while not Game_over:
 
 ost.stop
 pygame.quit()        
+#gay el que lo lea

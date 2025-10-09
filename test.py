@@ -1,6 +1,6 @@
 import speech_recognition as sr
-
-DEVICE_INDEX = 3    # tu mic
+#codigo de prueba para ver si el micrófono funciona (no es parte del proyecto fue con ayuda de ia para probar el micrófono y ver si funciona)
+DEVICE_INDEX = 3    
 LANG = "es-ES"
 
 r = sr.Recognizer()
@@ -14,7 +14,7 @@ except OSError as e:
     print("ERROR: No se pudo abrir el micrófono en el índice", DEVICE_INDEX, ":", e)
     raise SystemExit
 
-# guardar en wav para que lo escuches manualmente
+# guardar en wav para verificar
 wav_data = audio.get_wav_data()
 with open("last.wav", "wb") as f:
     f.write(wav_data)

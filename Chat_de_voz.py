@@ -9,7 +9,7 @@ import queue
 import os
 import platform
 
-# ================= CONFIG  ============== #configuraciones 1.4
+# ================= CONFIG  ============== #configuraciones 1.4 copiado de una parte del codigo de flappy kids porque me dio pereza hacer otro
 GAME_SCRIPT = "Flappy_kids.py"   # archivo del juego
 HAND_SCRIPT = "handsCommand.py"  # archivo del script de manos
 LANG = "es-ES"                   # idioma para recognize_google
@@ -27,7 +27,7 @@ game_proc = None
 hand_proc = None
 proc_lock = threading.Lock()
 
-# Crear carpeta de audios si no existe
+# Crear carpeta de audios si no existe la mierda esa
 os.makedirs(AUDIO_SAVE_PATH, exist_ok=True)
     
 
@@ -136,7 +136,7 @@ def shutdown_tts():
 
 # -------------------- Mensaje de bienvenida --------------------
 def welcome_message():
-    # encolar varias frases; el hilo TTS las reproducirá en orden
+    
     speak("Bienvenido a Flappy Kids Hand Edition. En este juego podrás saltar con tus manos y controlarlo con tu voz. Di 'play' para comenzar el juego, 'stop' para detenerlo o 'exit' para salir del lanzador.")
     print("[INFO] Mensaje de bienvenida encolado.")
 
@@ -147,7 +147,7 @@ def launch_game():
     global game_proc, hand_proc
     # Confirmación por voz primero (no bloqueante)
     speak("Comando play recibido. Iniciando juego y control de manos.")
-    # pequeño retardo para que la voz comience (evita conflictos de audio)
+    # aun hay bugs, comentario para corregir
     time.sleep(0.35)
 
     with proc_lock:
